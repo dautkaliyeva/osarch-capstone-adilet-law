@@ -52,3 +52,4 @@ evidence/screenshots/
 |------|------|----------|-------------|
 | `README.md`, `docs/architecture.md`, `docs/decisions.md` | Claude | Wording and markdown structure check | Entered real hostnames/IPs ourselves, verified in UTM |
 | Lab commands | none | Run directly in UTM VMs | Confirmed with screenshots in `evidence/screenshots/` |
+| `BUILD-LOG.md`, `README.md` | ChatGPT (Codex) | Explained the architecture and decisions and helped update the Milestone 1 build log and this declaration | Aiym reviewed both documents and confirmed the update |
