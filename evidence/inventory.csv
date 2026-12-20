@@ -1,0 +1,2 @@
+"CollectedAt","Computer","Manufacturer","Model","Serial","CPU","Cores","RAM_GB","C_Size_GB","C_Free_GB","C_Free_Pct","OS","OSBuild","LastBoot"
+"2026-12-21 01:53","WIN-LAW01","QEMU","QEMU Virtual Machine","","virt-10.0","5","4","63","34.2","54","Microsoft Windows 11 Pro","26300","2026-12-21 01:42"

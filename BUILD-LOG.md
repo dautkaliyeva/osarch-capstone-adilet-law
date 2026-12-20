@@ -2,6 +2,9 @@
 
 | Week | Date | Who | What | Commit |
 |------|------|-----|------|--------|
-| 10 | 2026-12-14 | Dautkaliyeva Diana | Created UTM VMs, renamed Ubuntu to `srv-adilet01`, checked `192.168.64.2/24` on `enp0s1`, installed/started SSH and Samba, configured `/srv/share` and UFW rules | initial commit |
-| 10 | 2026-12-14 | Dautkaliyeva Diana | Renamed Windows to `WIN-LAW01`, added `192.168.64.2 srv-adilet01` to hosts, allowed inbound ICMPv4, checked ping and port 445 | initial commit |
-| 10 | 2026-12-14 | Kabdulda Aiym | Reviewed architecture and decisions, prepared Milestone 2 Windows security baseline plan | reviewed architecture and decisions (Milestone 1) |
+| 10 | 2026-12-14 | Dautkaliyeva Diana | UTM VMs, hostnames/IPs, hosts, ICMP, SSH/Samba/UFW, M1 evidence | M1 commit |
+| 10 | 2026-12-17 | Kabdulda Aiym | Updated build log and AI disclosure for Milestone 1 | 7e0ae96 |
+| 11 | 2026-12-20 | Dautkaliyeva Diana | Wrote/tested new-adilet-user.sh twice for aigerims lawyers on srv-adilet01 | M2 commit |
+| 11 | 2026-12-21 | Dautkaliyeva Diana | Wrote/tested New-AdiletUser.ps1 (-WhatIf, real run, second run) and Get-AdiletInventory.ps1 | M2 commit |
+| 11 | 2026-12-21 | Dautkaliyeva Diana | Configured BitLocker XTS-AES 256 (password protector), password policy 12/60/5/15, USB block; saved screenshots 04-08 and evidence/inventory.csv | M2 commit |
+| 11 | 2026-12-21 | Kabdulda Aiym | Hardware standard research (Kazakh vendors, KZT prices, dates), vendor screenshots, review | web commit |
