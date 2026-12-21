@@ -32,6 +32,36 @@ Windows hosts entry: `192.168.64.2 srv-adilet01`.
 
 **Why:** Lost laptop cannot be read without BitLocker credentials; infected client USB sticks cannot mount.
 
+**Cost:** 0 KZT software; ~30 min per laptop.
+
+**Gap handled:** BitLocker does not protect an unlocked laptop; add screen lock timeout and user training.
+
+## Decision 3: Security baseline implementation and lab fallback
+
+**Date:** 2026-12-21
+
+**Considered:**
+- TPM-only BitLocker binding: in UTM ARM vTPM PCR binding failed with 0xc0310102.
+- Password + recovery password protector: works reliably in UTM ARM, allows BitLocker to encrypt the disk (`Used Space Only Encrypted`, 100%, Protection On).
+
+**Chose:** Allow BitLocker without compatible TPM (`AllowBitLockerWithoutCompatibleTPM=1`, GPO password policy enabled), startup password protector + recovery password protector; on real laptops with TPM 2.0 use TPM + recovery key in office safe.
+
+**Cost:** 0 KZT. Gaps: offline backup uses dedicated admin USB HDD in safe while endpoint USB stays blocked.
+
+## Decision 4: Onboarding and inventory automation
+
+**Date:** 2026-12-21
+
+**Considered:**
+- Manual creation: slow/error-prone for 10 staff.
+- PowerShell only: cannot manage Ubuntu/Samba natively.
+- Bash on Ubuntu + PowerShell on Windows: native OS tools, idempotent, logged.
+
+**Chose:** `scripts/bash/new-adilet-user.sh` on srv-adilet01, `scripts/powershell/New-AdiletUser.ps1` on WIN-LAW01, `Get-AdiletInventory.ps1` -> `C:\AdiletData\Inventory\inventory.csv` (copy in `evidence/inventory.csv`).
+
+**Why:** Native tools on each OS; running twice changes nothing (tested twice on both VMs).
+
+**Cost:** 0 KZT; ~2 hours scripts; ~1 min per employee.
 
 ## Decision 5: Hardware procurement standard
 
@@ -68,34 +98,3 @@ Windows hosts entry: `192.168.64.2 srv-adilet01`.
 **Why:** meets the client's request about infected USB sticks and lost laptops without losing ransomware/fire protection for the server data.
 
 **Cost:** 76 990 KZT for offline HDD; 1 hour staff training.
-
-**Cost:** 0 KZT software; ~30 min per laptop.
-
-**Gap handled:** BitLocker does not protect an unlocked laptop; add screen lock timeout and user training.
-
-## Decision 3: Security baseline implementation and lab fallback
-
-**Date:** 2026-12-21
-
-**Considered:**
-- TPM-only BitLocker binding: in UTM ARM vTPM PCR binding failed with 0xc0310102.
-- Password + recovery password protector: works reliably in UTM ARM, allows BitLocker to encrypt the disk (`Used Space Only Encrypted`, 100%, Protection On).
-
-**Chose:** Allow BitLocker without compatible TPM (`AllowBitLockerWithoutCompatibleTPM=1`, GPO password policy enabled), startup password protector + recovery password protector; on real laptops with TPM 2.0 use TPM + recovery key in office safe.
-
-**Cost:** 0 KZT. Gaps: offline backup uses dedicated admin USB HDD in safe while endpoint USB stays blocked.
-
-## Decision 4: Onboarding and inventory automation
-
-**Date:** 2026-12-21
-
-**Considered:**
-- Manual creation: slow/error-prone for 10 staff.
-- PowerShell only: cannot manage Ubuntu/Samba natively.
-- Bash on Ubuntu + PowerShell on Windows: native OS tools, idempotent, logged.
-
-**Chose:** `scripts/bash/new-adilet-user.sh` on srv-adilet01, `scripts/powershell/New-AdiletUser.ps1` on WIN-LAW01, `Get-AdiletInventory.ps1` -> `C:\AdiletData\Inventory\inventory.csv` (copy in `evidence/inventory.csv`).
-
-**Why:** Native tools on each OS; running twice changes nothing (tested twice on both VMs).
-
-**Cost:** 0 KZT; ~2 hours scripts; ~1 min per employee.
