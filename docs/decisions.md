@@ -32,6 +32,43 @@ Windows hosts entry: `192.168.64.2 srv-adilet01`.
 
 **Why:** Lost laptop cannot be read without BitLocker credentials; infected client USB sticks cannot mount.
 
+
+## Decision 5: Hardware procurement standard
+
+**Date:** 2026-12-21
+
+**Considered:**
+
+*Mixed consumer laptops per person*: cheaper per unit, but different chargers, drivers, warranty terms and inconsistent BitLocker/TPM support.
+
+*One standard model per role from Kazakh vendors*: higher initial clarity, same security baseline, local warranty and prices in KZT.
+
+*Refurbished server vs new server*: new enterprise server costs significantly more; refurbished Dell T150 from Сервермолл includes 3-year on-site warranty and covers the 10-person firm's Samba share and backup.
+
+**Chose:** One model per role: Lenovo ThinkPad X1 Carbon Gen 13 for the partner, HP ProBook 4 G2i 16 for lawyers (6 + 1 spare), Lenovo ThinkPad E14 Gen 7 for assistants, HP Pro Mini 260 G9 for the office manager, refurbished Dell PowerEdge T150 4LFF for the server, Ippon Back Basic 1500 UPS and Seagate Expansion 2 TB offline HDD.
+
+**Why:** uniform Windows 11 Pro + TPM 2.0 baseline, one set of chargers/drivers, fast spare replacement for lost lawyer laptops; prices verified in KZT on 2026-12-21 with screenshots in [evidence/vendor-quotes/](../evidence/vendor-quotes/).
+
+**Cost:** Total 10 414 895 KZT for 10 staff.
+
+## Decision 6: Client gaps — no USB sticks vs offline backup, and unlocked laptop
+
+**Date:** 2026-12-21
+
+**Considered:**
+
+*Block all USB devices including admin drives*: would make offline backup impossible.
+
+*Block endpoint USB mass storage, allow dedicated admin USB HDD only on server*: protects endpoints from infected client sticks while keeping weekly offline backup in the safe.
+
+*BitLocker only*: does not protect a laptop that is stolen while unlocked; add screen-lock timeout and user rule to lock before leaving.
+
+**Chose:** Endpoint USB mass storage blocked (`USBSTOR Start=4`, `RemovableStorageDevices\Deny_All=1`); dedicated Seagate Expansion 2 TB HDD used only by server administrator for weekly offline copy in office safe. Screen-lock timeout and staff training added.
+
+**Why:** meets the client's request about infected USB sticks and lost laptops without losing ransomware/fire protection for the server data.
+
+**Cost:** 76 990 KZT for offline HDD; 1 hour staff training.
+
 **Cost:** 0 KZT software; ~30 min per laptop.
 
 **Gap handled:** BitLocker does not protect an unlocked laptop; add screen lock timeout and user training.
