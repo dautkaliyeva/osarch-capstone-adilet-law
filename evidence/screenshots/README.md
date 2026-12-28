@@ -10,4 +10,9 @@
 | `06-ps-whatif.png` | `New-AdiletUser.ps1 -Name "Aigerim Sarsenova" -Department Lawyers -WhatIf` |
 | `07-ps-second-run.png` | Second run of `New-AdiletUser.ps1`: user/group/folder already exist |
 | `08-inventory-csv.png` | `Get-AdiletInventory.ps1` table and `inventory.csv` for `WIN-LAW01` |
+| `09-backup-timer.png` | `systemctl list-timers adilet-backup.timer`, `adilet-backup.log`, `/srv/backup` archive |
+| `10-backup-log-restore.png` | Backup log + restored files in `/tmp/restore` |
+| `11-runbook02-test.png` | Runbook 02 test: `smbd` stopped (`inactive`) then started (`active`) |
+| `12-runbook03-test.png` | Runbook 03 test: `df -h`, backup rerun, log `2 archives kept` |
+| `13-lost-laptop-test.png` | Runbook 01 test: `smbpasswd -d` (`Disabled [DU ]`) then `-e` (`Enabled [U ]`) |
 | `vendor-quotes/` | Kazakh hardware listing screenshots (model, price KZT, vendor, date) |

@@ -1,0 +1,6 @@
+2026-12-28 16:48:45 [INFO] start: /srv/share -> /srv/backup/share-2026-12-28_1648.tar.gz
+2026-12-28 16:48:45 [INFO] archive ok: share-2026-12-28_1648.tar.gz (4,0K)
+2026-12-28 16:48:45 [INFO] done: 1 archives kept
+2026-12-28 17:09:41 [INFO] start: /srv/share -> /srv/backup/share-2026-12-28_1709.tar.gz
+2026-12-28 17:09:41 [INFO] archive ok: share-2026-12-28_1709.tar.gz (4,0K)
+2026-12-28 17:09:41 [INFO] done: 2 archives kept

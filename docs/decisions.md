@@ -98,3 +98,22 @@ Windows hosts entry: `192.168.64.2 srv-adilet01`.
 **Why:** meets the client's request about infected USB sticks and lost laptops without losing ransomware/fire protection for the server data.
 
 **Cost:** 76 990 KZT for offline HDD; 1 hour staff training.
+
+---
+
+## Decision 7: Nightly backup and lab disk limitation
+
+**Date:** 2026-12-28
+
+**Considered:**
+- *Manual backup*: relies on staff remembering; easy to forget before court deadlines.
+- *Nightly systemd timer + tar.gz rotation*: runs by itself at 02:30, logs every run, keeps newest 7 archives, checks free space and archive integrity.
+- *Backup on separate disk*: planned for real server (Dell PowerEdge T150 with 2x2 TB RAID 1 + separate backup disk and 2 TB offline USB HDD in safe).
+
+**Chose:** `scripts/bash/backup-share.sh` run by `adilet-backup.timer` every night at 02:30 (`Persistent=true`), archive `/srv/share` to `/srv/backup/share-YYYY-MM-DD_HHMM.tar.gz`, test archive with `tar --list`, rotate keeping newest 7 archives, log to `/var/log/adilet-backup.log`.
+
+**Lab limitation:** in UTM Ubuntu VM no second virtual disk was attached (`lsblk` shows only `vda` with LVM `/`), so in the lab `/srv/backup` is a directory on the system disk with mode 700. Real office server uses a separate backup disk according to `docs/hardware-standard.md`.
+
+**Why:** covers deleted files and failed share disk, gives auditable log and tested restore (`/tmp/restore`), zero software cost.
+
+**Cost:** 0 KZT software; ~45 min setup/tests; real office adds offline HDD 76 990 KZT (already in hardware standard).

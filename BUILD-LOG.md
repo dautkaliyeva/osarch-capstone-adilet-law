@@ -2,9 +2,10 @@
 
 | Week | Date | Who | What | Commit |
 |------|------|-----|------|--------|
-| 10 | 2026-12-14 | Dautkaliyeva Diana | UTM VMs, hostnames/IPs, hosts, ICMP, SSH/Samba/UFW, M1 evidence | M1 commit |
-| 10 | 2026-12-17 | Kabdulda Aiym | Updated build log and AI disclosure for Milestone 1 | 7e0ae96 |
-| 11 | 2026-12-20 | Dautkaliyeva Diana | Wrote/tested new-adilet-user.sh twice for aigerims lawyers on srv-adilet01 | M2 commit |
-| 11 | 2026-12-21 | Dautkaliyeva Diana | Wrote/tested New-AdiletUser.ps1 (-WhatIf, real run, second run) and Get-AdiletInventory.ps1 | M2 commit |
-| 11 | 2026-12-21 | Dautkaliyeva Diana | Configured BitLocker XTS-AES 256 (password protector), password policy 12/60/5/15, USB block; saved screenshots 04-08 and evidence/inventory.csv | M2 commit |
-| 11 | 2026-12-21 | Kabdulda Aiym | Researched Kazakh vendor prices (Sauda24, Белый Ветер SHOP.KZ, HardLine, APTECH, Сервермолл), uploaded 7 screenshots to evidence/vendor-quotes/, created vendor-quotes/README.md, updated docs/hardware-standard.md, added decisions 5 and 6 | web commit |
+| 10 | 2026-12-14 | Dautkaliyeva Diana | UTM VMs, network, `srv-adilet01`/`WIN-LAW01`, M1 evidence | M1 commit |
+| 10 | 2026-12-17 | Kabdulda Aiym | Updated build log and AI disclosure for M1 | `7e0ae96` |
+| 11 | 2026-12-20 | Dautkaliyeva Diana | `new-adilet-user.sh`, tested twice on `srv-adilet01` | `693c0c7` |
+| 11 | 2026-12-21 | Dautkaliyeva Diana | `New-AdiletUser.ps1`, `Get-AdiletInventory.ps1`, `Set-AdiletSecurityPolicy.ps1`, BitLocker/USB/password screenshots 04–08 | `693c0c7` |
+| 11 | 2026-12-21 | Kabdulda Aiym | Vendor quotes screenshots, `hardware-standard.md`, decisions 5–6, `vendor-quotes/README.md` | `4359832`, `08c32f4`, `ec3c7a1`, `8ce3639` |
+| 12 | 2026-12-28 | Dautkaliyeva Diana | Added `backup-share.sh` + `adilet-backup.timer`, tested backup/restore, runbooks 02–03, tests screenshots 09–13, full walkthrough | M3 commit |
+| 12 | 2026-12-28 | Kabdulda Aiym | Wrote `runbooks/01-lost-laptop.md` and reviewed walkthrough/build log | M3 web commit |
