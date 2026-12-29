@@ -9,3 +9,5 @@
 | 11 | 2026-12-21 | Kabdulda Aiym | Vendor quotes screenshots, `hardware-standard.md`, decisions 5–6, `vendor-quotes/README.md` | `4359832`, `08c32f4`, `ec3c7a1`, `8ce3639` |
 | 12 | 2026-12-28 | Dautkaliyeva Diana | Added `backup-share.sh` + `adilet-backup.timer`, tested backup/restore, runbooks 02–03, tests screenshots 09–13, full walkthrough | M3 commit |
 | 12 | 2026-12-28 | Kabdulda Aiym | Wrote `runbooks/01-lost-laptop.md` and reviewed walkthrough/build log | M3 web commit |
+
+Reviewed Milestone 3 lost-laptop runbook and deployment walkthrough.
